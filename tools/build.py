@@ -237,9 +237,9 @@ def hero(c):
     for big, l1, l2 in h["stats"]:
         b.append(T(sx, 600, big, "SG", 46, 700, c["text"]))
         bw = width(big, "SG", 46, 700)
-        b.append(T(sx + bw + 14, 586, l1, "IN", 20, 400, c["muted"]))
-        b.append(T(sx + bw + 14, 612, l2, "IN", 20, 400, c["muted"]))
-        sx += bw + 14 + max(width(l1, "IN", 20, 400), width(l2, "IN", 20, 400)) + 56
+        b.append(T(sx + bw + 14, 584, l1, "IN", 22, 400, c["muted"]))
+        b.append(T(sx + bw + 14, 613, l2, "IN", 22, 400, c["muted"]))
+        sx += bw + 14 + max(width(l1, "IN", 22, 400), width(l2, "IN", 22, 400)) + 52
 
     # gateway illustration
     gx, gy = 1350, 318
@@ -356,17 +356,17 @@ def championship_card(c):
 
 def stack_card(c):
     W = 1760
-    x0, cx, maxx, ch, gapx, gapy, fs = 64, 380, W - 64, 50, 12, 14, 22
+    x0, cx, maxx, ch, gapx, gapy, fs = 64, 400, W - 64, 60, 14, 14, 27
     rows, y = [], 64
     for label, items in STACK:
-        rows.append(T(x0, y + 33, label, "SG", 20, 600, c["accent_text"], spacing=3.5))
+        rows.append(T(x0, y + 39, label, "SG", 23, 600, c["accent_text"], spacing=3.5))
         x = cx
         for it in items:
-            w = width(it, "IN", fs, 500) + 40
+            w = width(it, "IN", fs, 500) + 44
             if x + w > maxx:
                 x, y = cx, y + ch + gapy
             rows.append(f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="{ch}" rx="{ch / 2}" fill="{c["card2"]}" stroke="{c["line"]}"/>')
-            rows.append(T(x + 20, y + 33, it, "IN", fs, 500, c["text"]))
+            rows.append(T(x + 22, y + 40, it, "IN", fs, 500, c["text"]))
             x += w + gapx
         y += ch + 34
     H = y + 30
