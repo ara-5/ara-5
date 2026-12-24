@@ -1,46 +1,89 @@
-<div align="center">
+<a href="https://ara-5.github.io/Portfolio/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="Athira Anil Kumar, AI Engineer in Sharjah, UAE. Agentic AI, LLM security and AI governance. Open to AI Engineer, GenAI and AI Security roles." src="assets/hero-dark.svg" width="100%">
+  </picture>
+</a>
 
-<img src="banner.svg" alt="Athira Anil Kumar — GenAI Security Testing Developer · Agentic AI · LLM Security" width="100%" />
+<p align="center">
+  <a href="https://ara-5.github.io/Portfolio/"><b>Portfolio</b></a> &nbsp;·&nbsp;
+  <a href="https://ara-5.github.io/Portfolio/#projects"><b>Case studies</b></a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/athira-a-k"><b>LinkedIn</b></a> &nbsp;·&nbsp;
+  <a href="mailto:ara.ceh24@gmail.com"><b>Email</b></a>
+</p>
 
-<br>
+I build AI systems that are useful and hard to misuse: agents and RAG pipelines, the red-team tools that attack them, and the governance tooling that shows they are under control. Currently a **GenAI Security Testing Developer** at Cosmic Info Solution. MSc Cyber Security with Distinction, and an IEEE-published researcher.
 
-<img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=18&duration=3000&pause=1000&color=7A8BAA&center=true&vCenter=true&width=600&lines=Building+Agentic+AI+Systems.;RAG+%C2%B7+LangGraph+%C2%B7+LLM+Security.;AI+Red+Teaming+%26+Adversarial+Testing.;From+architecture+to+deployment." alt="Typing SVG" />
+### Featured
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-00D4FF?style=for-the-badge&logo=vercel&logoColor=000000)](https://ara-5.github.io/Portfolio/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/athira-a-k)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ara.ceh24@gmail.com)
+<a href="https://ara-5.github.io/Portfolio/case-studies/aravex.html">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/aravex-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/aravex-light.svg">
+    <img alt="Aravex: attack, defend, verify. A red-team engine attacks an agent system across 11 attack categories and a zero-trust gateway rules on every tool call. Successful attacks fell from 19 to 6 behind the gateway, with 0 left in any category a gateway can address." src="assets/aravex-dark.svg" width="100%">
+  </picture>
+</a>
 
-</div>
+**Aravex** · [Code](https://github.com/ara-5/Aravex-ai-security) · [Case study](https://ara-5.github.io/Portfolio/case-studies/aravex.html)
 
----
+<p>
+<a href="https://ara-5.github.io/Portfolio/case-studies/ai-security-gateway.html"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/gateway-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/gateway-light.svg">
+    <img alt="AI Security Gateway: middleware that catches prompt injection, jailbreaks, PII and malicious tool calls. 96.9% recall on held-out attacks with 0% false positives." src="assets/gateway-dark.svg" width="49%">
+</picture></a>
+<a href="https://ara-5.github.io/Portfolio/case-studies/ai-grc-toolkit.html"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/grc-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/grc-light.svg">
+    <img alt="AI GRC Toolkit: EU, US, UK, India and UAE rule checks, risk registers, audit reports and board memos. Planted instructions that worked on the test chatbot fell from 33 of 50 to 0 after fixes." src="assets/grc-dark.svg" width="49%">
+</picture></a>
+</p>
 
-### What I build
+**AI Security Gateway** · [Code](https://github.com/ara-5/AI-Security-Gateway) · [Live demo](https://ara-5.github.io/AI-Security-Gateway/) · [Case study](https://ara-5.github.io/Portfolio/case-studies/ai-security-gateway.html) &nbsp;&nbsp;|&nbsp;&nbsp; **AI GRC Toolkit** · [Code](https://github.com/ara-5/AI-GRC-toolkit) · [Case study](https://ara-5.github.io/Portfolio/case-studies/ai-grc-toolkit.html)
 
-I work at the intersection of **capable AI and secure AI** — production-grade agentic/RAG systems, and the red-teaming frameworks that stress-test them. Currently a **GenAI Security Testing Developer** at Cosmic Info Solution, evaluating LLM systems against prompt injection, jailbreaks, and system-prompt extraction.
+<a href="https://ara-5.github.io/Portfolio/#projects">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/championship-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/championship-light.svg">
+    <img alt="Dubai AI Agents Championship, three entries that ask before they act: AraSure pre-screens UAE personal loans and leaves every decision to a person; FairClaim owns a refund dispute until the money is in the bank, and 0 of 40 hostile seller messages got through; IndependenceOS fills in inaccessible web forms for blind and low-vision people and asks before anything is submitted." src="assets/championship-dark.svg" width="100%">
+  </picture>
+</a>
 
-- ⚔️ **[AgentShield](https://github.com/ara-5/AI-Agent-Security-Red-Team-Platform)** — Autonomous red-team engine: builds a vulnerable multi-agent target, attacks it across 11 categories (prompt injection, RAG/memory/tool poisoning, agent-to-agent), gates CI on security regressions.
-- 🔐 **[AegisAI](https://github.com/ara-5/AI-Runtime-Security-Zero-Trust-Agent-Platform)** — Zero-trust runtime gateway for AI agents: verified identity, OPA/Rego policy-as-code, prompt-injection detection, human-approval escalation. p95 563ms @ 69 req/s.
-- 🧩 **[fullstack-crm](https://github.com/ara-5/fullstack-crm)** — Production CRM with deal pipeline, REST API, and an AI agent that requires explicit approval before writing data. [Live demo →](https://fullstack-crm-cyan.vercel.app)
-- 📊 **[trading-erp](https://github.com/ara-5/trading-erp)** — Full-stack ERP unifying sales, purchasing, inventory, and double-entry accounting, with a Claude-powered copilot.
-- 🤝 **[multi-agent-system](https://github.com/ara-5/multi-agent-system)** — Cooperative/competitive/communicative multi-agent RL (PPO), validated across seeds. [Live demo →](https://claude.ai/code/artifact/43ff9a43-2bfe-4ba7-9bbb-c12a43275fff)
-- 🛡️ **[AI-Security-Gateway](https://github.com/ara-5/AI-Security-Gateway)** — Middleware that detects prompt injection, jailbreaks, PII, and malicious tool calls in real time. 100% recall / 0% FPR on eval, cuts LLM compromise rate 90.8% → 19.7%. [Live demo →](https://ara-5.github.io/AI-Security-Gateway/)
-- 🔍 **[Enterprise-Agentic-RAG-Platform](https://github.com/ara-5/Enterprise-Agentic-RAG-Platform)** — LangGraph agentic loop, hybrid BM25+FAISS retrieval, Corrective RAG with web fallback. RAGAs Faithfulness 0.91 / Relevancy 0.88, gated in CI/CD.
-- 🕵️ **[Capstone-Agent (CodeSentinel)](https://github.com/ara-5/Capstone-Agent)** — Five-agent system that debates, reaches consensus, and patches security vulnerabilities in code, with auto-generated reports.
-- 📡 **[TrustMesh](https://github.com/ara-5/TrustMesh)** — Agentic SIM-swap fraud detection using telecom CAMARA network APIs.
-- 🧠 **[mind-mri-agent-second-brain](https://github.com/ara-5/mind-mri-agent-second-brain)** — Zero-dependency, offline-first Graph-RAG memory core for autonomous agents; cuts LLM context input 95–99% vs. flat-RAG.
+**AraSure** · [Code](https://github.com/ara-5/banking-agent) · [Case study](https://ara-5.github.io/Portfolio/case-studies/banking-agent.html) &nbsp;&nbsp;|&nbsp;&nbsp; **FairClaim** · [Code](https://github.com/ara-5/FairClaim-Your-autonomous-consumer-advocate) · [Case study](https://ara-5.github.io/Portfolio/case-studies/fairclaim.html) &nbsp;&nbsp;|&nbsp;&nbsp; **IndependenceOS** · [Code](https://github.com/ara-5/IndependenceOS-An-autonomous-digital-access-agent) · [Case study](https://ara-5.github.io/Portfolio/case-studies/independenceos.html)
 
-### Research
+### More work
 
-**"Detecting Human-Written and AI-Generated Phishing Emails Using DistilBERT and Explainable AI"** — IEEE, 2025. Tri-class classifier (~98% accuracy) with SHAP/LIME explainability. [Read it →](https://ieeexplore.ieee.org/document/11407086)
+**AI security**
+
+- [**AgentShield**](https://github.com/ara-5/AI-Agent-Security-Red-Team-Platform): red-team engine for multi-agent systems, covering 11 attack categories, with a CI regression gate. [Case study](https://ara-5.github.io/Portfolio/case-studies/agentshield.html)
+- [**AegisAI**](https://github.com/ara-5/AI-Runtime-Security-Zero-Trust-Agent-Platform): zero-trust runtime gateway for agents with OPA/Rego policy and human approval. p95 563 ms at 69 req/s.
+- [**Autonomous Boundary Discovery**](https://github.com/ara-5/Autonomous-Boundary-Discovery): finds where a black-box detector goes blind, with an honest scorecard that shows where baselines win. [Case study](https://ara-5.github.io/Portfolio/case-studies/boundary-discovery.html)
+- [**Rampart**](https://github.com/ara-5/Vulnerability-Management): vulnerability and compliance management with CISA BOD 26-04 deadlines, NIST SP 800-53 gap analysis and RMF documents. [Case study](https://ara-5.github.io/Portfolio/case-studies/rampart.html)
+
+**Agents, RAG and LLMOps**
+
+- [**Enterprise Agentic RAG**](https://github.com/ara-5/Enterprise-Agentic-RAG-Platform): LangGraph loop with hybrid BM25 + FAISS retrieval and Corrective RAG. RAGAs faithfulness 0.91 on its test set, gated in CI. [Case study](https://ara-5.github.io/Portfolio/case-studies/enterprise-rag.html)
+- [**Production LLMOps Platform**](https://github.com/ara-5/Production-LLMOps-Platform): tracing, cost and latency metrics, and LLM-as-judge regression tests for Claude apps. [Case study](https://ara-5.github.io/Portfolio/case-studies/llmops.html)
+- [**Full-stack CRM**](https://github.com/ara-5/fullstack-crm): Next.js CRM with an AI assistant that needs approval before any write. [Live demo](https://fullstack-crm-cyan.vercel.app) · [Case study](https://ara-5.github.io/Portfolio/case-studies/fullstack-crm.html)
+- [**Trading ERP**](https://github.com/ara-5/trading-erp): sales, inventory and double-entry accounting with a Claude copilot.
+- [**Mind MRI**](https://github.com/ara-5/mind-mri-agent-second-brain): offline-first Graph-RAG memory for agents, listed on Agensi and MCPRush.
+
+**Reinforcement learning**
+
+- [**Multi-agent RL**](https://github.com/ara-5/multi-agent-system): cooperative, competitive and communication tasks trained with PPO, reaching 99.7% of the theoretical maximum information transfer across seeds. [Live demo](https://claude.ai/code/artifact/43ff9a43-2bfe-4ba7-9bbb-c12a43275fff)
+- **DungeonRL**: a roguelike whose difficulty director is a contextual bandit, trained on bots and still learning from each player. [Case study](https://ara-5.github.io/Portfolio/case-studies/dungeon-rl.html)
+
+**Research**
+
+- *Detecting Human-Written and AI-Generated Phishing Emails Using DistilBERT and Explainable AI*, IEEE, 2025. [Read it](https://ieeexplore.ieee.org/document/11407086)
 
 ### Stack
 
-<img src="https://skillicons.dev/icons?i=py,js,ts,nextjs,nestjs,fastapi,docker,react,azure,git,nodejs,postgres,prisma,linux,githubactions&theme=dark" alt="Skills" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg">
+  <img alt="Stack. Agents and LLMs: LangGraph, LangChain, Claude API, Ollama, MCP, RAGAs, FAISS, BM25, cross-encoder reranking, LLM-as-judge, Azure OpenAI. AI security: prompt injection testing, AI red teaming, OWASP LLM Top 10, zero-trust gateways, OPA/Rego, MCP security. Governance: EU AI Act, NIST AI RMF, ISO/IEC 42001, NIST SP 800-53, SOC 2 mapping. Build: Python, TypeScript, FastAPI, Next.js, NestJS, PostgreSQL, Prisma, Docker, GitHub Actions, Prometheus, Grafana. ML and RL: Transformers, DistilBERT, SHAP, PPO, Stable Baselines3, PettingZoo, contextual bandits." src="assets/stack-dark.svg" width="100%">
+</picture>
 
-`LangGraph` `LangChain` `FAISS` `BM25` `RAGAs` `Claude API` `Transformers` `DistilBERT` `PPO` `Stable-Baselines3` `PettingZoo`
-
----
-
-<div align="center">
-<sub>Open to AI Engineer / GenAI Engineer / AI Security roles — UAE, hybrid, or remote.</sub>
-</div>
+<p align="center"><sub>Open to AI Engineer, GenAI Engineer and AI Security roles · on-site in the UAE, hybrid or remote</sub></p>
