@@ -42,16 +42,6 @@ I build AI systems that are useful and hard to misuse: agents and RAG pipelines,
 
 **AI Security Gateway** · [Code](https://github.com/ara-5/AI-Security-Gateway) · [Live demo](https://ara-5.github.io/AI-Security-Gateway/) · [Case study](https://ara-5.github.io/Portfolio/case-studies/ai-security-gateway.html) &nbsp;&nbsp;|&nbsp;&nbsp; **AI GRC Toolkit** · [Code](https://github.com/ara-5/AI-GRC-toolkit) · [Case study](https://ara-5.github.io/Portfolio/case-studies/ai-grc-toolkit.html)
 
-<a href="https://ara-5.github.io/Portfolio/#projects">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/championship-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/championship-light.svg">
-    <img alt="Dubai AI Agents Championship, three entries that ask before they act: AraSure pre-screens UAE personal loans and leaves every decision to a person; FairClaim owns a refund dispute until the money is in the bank, and 0 of 40 hostile seller messages got through; IndependenceOS fills in inaccessible web forms for blind and low-vision people and asks before anything is submitted." src="assets/championship-dark.svg" width="100%">
-  </picture>
-</a>
-
-**AraSure** · [Code](https://github.com/ara-5/banking-agent) · [Case study](https://ara-5.github.io/Portfolio/case-studies/banking-agent.html) &nbsp;&nbsp;|&nbsp;&nbsp; **FairClaim** · [Code](https://github.com/ara-5/FairClaim-Your-autonomous-consumer-advocate) · [Case study](https://ara-5.github.io/Portfolio/case-studies/fairclaim.html) &nbsp;&nbsp;|&nbsp;&nbsp; **IndependenceOS** · [Code](https://github.com/ara-5/IndependenceOS-An-autonomous-digital-access-agent) · [Case study](https://ara-5.github.io/Portfolio/case-studies/independenceos.html)
-
 ### More work
 
 **AI security**
@@ -63,6 +53,9 @@ I build AI systems that are useful and hard to misuse: agents and RAG pipelines,
 
 **Agents, RAG and LLMOps**
 
+- [**AraSure**](https://github.com/ara-5/banking-agent): LangGraph agent that pre-screens UAE personal loans from a payslip and bank statement, catches tampered statements and leaves every decision to a person. [Case study](https://ara-5.github.io/Portfolio/case-studies/banking-agent.html)
+- [**FairClaim**](https://github.com/ara-5/FairClaim-Your-autonomous-consumer-advocate): personal agent that owns a refund dispute until the money is in the bank. 0 of 40 hostile seller messages got through its defences. [Case study](https://ara-5.github.io/Portfolio/case-studies/fairclaim.html)
+- [**IndependenceOS**](https://github.com/ara-5/IndependenceOS-An-autonomous-digital-access-agent): fills in web forms screen readers cannot use, for blind and low-vision people, and asks before anything is submitted. Early prototype. [Case study](https://ara-5.github.io/Portfolio/case-studies/independenceos.html)
 - [**Enterprise Agentic RAG**](https://github.com/ara-5/Enterprise-Agentic-RAG-Platform): LangGraph loop with hybrid BM25 + FAISS retrieval and Corrective RAG. RAGAs faithfulness 0.91 on its test set, gated in CI. [Case study](https://ara-5.github.io/Portfolio/case-studies/enterprise-rag.html)
 - [**Production LLMOps Platform**](https://github.com/ara-5/Production-LLMOps-Platform): tracing, cost and latency metrics, and LLM-as-judge regression tests for Claude apps. [Case study](https://ara-5.github.io/Portfolio/case-studies/llmops.html)
 - [**Full-stack CRM**](https://github.com/ara-5/fullstack-crm): Next.js CRM with an AI assistant that needs approval before any write. [Live demo](https://fullstack-crm-cyan.vercel.app) · [Case study](https://ara-5.github.io/Portfolio/case-studies/fullstack-crm.html)

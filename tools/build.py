@@ -64,22 +64,6 @@ HALVES = [
          shot="ai-grc-toolkit.webp", bar="AI risk dashboard"),
 ]
 
-CHAMPIONSHIP = dict(
-    kicker="DUBAI AI AGENTS CHAMPIONSHIP · 3 ENTRIES",
-    title="Three agents that ask before they act",
-    entries=[
-        dict(name="AraSure", tag="Banking", shot="banking-agent.webp",
-             desc="Pre-screens UAE personal loans from a payslip and bank statement, catches tampered "
-                  "statements, and leaves every decision to a person."),
-        dict(name="FairClaim", tag="Consumer rights", shot="fairclaim.webp",
-             desc="Owns a refund dispute until the money is in the bank. 0 of 40 hostile seller "
-                  "messages got through its four defence layers."),
-        dict(name="IndependenceOS", tag="Accessibility", shot="independenceos.webp",
-             desc="Fills in web forms screen readers cannot use, for blind and low-vision people, and "
-                  "asks before anything is submitted."),
-    ],
-)
-
 STACK = [
     ("AGENTS & LLMS", ["LangGraph", "LangChain", "Claude API", "Ollama", "MCP", "RAGAs", "FAISS", "BM25",
                        "Cross-encoder reranking", "LLM-as-judge", "Azure OpenAI"]),
@@ -103,9 +87,6 @@ def all_text():
     for d in [ARAVEX, *HALVES]:
         parts += [str(v) for v in d.values() if isinstance(v, str)]
     parts += [x for s in ARAVEX["stats"] for x in s]
-    parts += [CHAMPIONSHIP["kicker"], CHAMPIONSHIP["title"]]
-    for e in CHAMPIONSHIP["entries"]:
-        parts += list(e.values())
     for label, items in STACK:
         parts += [label, *items]
     parts += ["BUILD WITH"] + [label for label, _ in ICONS]
@@ -338,25 +319,6 @@ def half_card(c, d):
     return svg(W, H, "\n".join(b), c, f"{d['title']}: {d['big']} {d['label']}")
 
 
-def championship_card(c):
-    W, H = 1760, 800
-    ch = CHAMPIONSHIP
-    b = [card_frame(W, H, c)]
-    b.append(T(64, 100, ch["kicker"], "SG", 22, 600, c["accent_text"], spacing=4))
-    b.append(T(62, 164, ch["title"], "SG", 56, 700, c["text"], spacing=-0.5))
-    pw, gap = (W - 128 - 2 * 32) / 3, 32
-    for i, e in enumerate(ch["entries"]):
-        px = 64 + i * (pw + gap)
-        b.append(window(f"c{i}", px, 212, pw, 300, shot_uri(e["shot"], round(pw), 300 - 44, 0.0), e["tag"].lower(), c, r=16))
-        b.append(T(px, 572, e["name"], "SG", 38, 700, c["text"]))
-        tagx = px + width(e["name"], "SG", 38, 700) + 18
-        tw_ = width(e["tag"].upper(), "SG", 15, 600) + 3 * len(e["tag"]) + 28
-        b.append(f'<rect x="{tagx:.0f}" y="546" width="{tw_:.0f}" height="34" rx="17" fill="{c["accent"]}" fill-opacity="0.10" stroke="{c["accent"]}" stroke-opacity="0.4"/>')
-        b.append(T(tagx + 14, 569, e["tag"].upper(), "SG", 15, 600, c["accent_text"], spacing=2.5))
-        b.append(lines(px, 618, wrap(e["desc"], "IN", 23, 400, pw - 8), "IN", 23, 400, c["muted"], 34))
-    return svg(W, H, "\n".join(b), c, "Dubai AI Agents Championship: AraSure, FairClaim and IndependenceOS")
-
-
 def icon(stem, theme, x, y, size):
     """Inline one skill-icons logo as a nested <svg>, with its ids prefixed so they cannot collide."""
     variant = SRC / "icons" / f"{stem}-{'Dark' if theme == 'dark' else 'Light'}.svg"
@@ -404,7 +366,7 @@ def stack_card(c, theme):
 def main():
     OUT.mkdir(exist_ok=True)
     for theme, c in THEMES.items():
-        files = {"hero": hero(c), "aravex": aravex_card(c), "championship": championship_card(c), "stack": stack_card(c, theme)}
+        files = {"hero": hero(c), "aravex": aravex_card(c), "stack": stack_card(c, theme)}
         for d in HALVES:
             files[d["name"]] = half_card(c, d)
         for name, content in files.items():
