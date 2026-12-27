@@ -12,6 +12,7 @@ import base64
 import io
 import math
 import pathlib
+import re
 from html import escape
 
 from fontTools.subset import Options, Subsetter
@@ -37,8 +38,7 @@ HERO = dict(
     first="Athira", last="Anil Kumar",
     role="Agentic AI · LLM security · AI governance",
     status="Open to AI Engineer, GenAI and AI Security roles",
-    stats=[("3", "Dubai AI Agents", "Championship entries"), ("13", "case studies", "on the portfolio"),
-           ("IEEE", "published", "research, 2025")],
+    stats=[("13", "case studies", "on the portfolio"), ("IEEE", "published", "research, 2025")],
 )
 
 ARAVEX = dict(
@@ -86,10 +86,12 @@ STACK = [
     ("AI SECURITY", ["Prompt injection testing", "AI red teaming", "OWASP LLM Top 10", "Zero-trust gateways",
                      "OPA / Rego", "MCP security"]),
     ("GOVERNANCE", ["EU AI Act", "NIST AI RMF", "ISO/IEC 42001", "NIST SP 800-53", "SOC 2 mapping"]),
-    ("BUILD", ["Python", "TypeScript", "FastAPI", "Next.js", "NestJS", "PostgreSQL", "Prisma", "Docker",
-               "GitHub Actions", "Prometheus", "Grafana"]),
     ("ML & RL", ["Transformers", "DistilBERT", "SHAP", "PPO", "Stable Baselines3", "PettingZoo", "Contextual bandits"]),
 ]
+# Build tools shown as logos (skill-icons by tandpfun, MIT: src/icons/LICENSE). (label, icon file stem)
+ICONS = [("Python", "Python"), ("TypeScript", "TypeScript"), ("FastAPI", "FastAPI"), ("Next.js", "NextJS"),
+         ("NestJS", "NestJS"), ("PostgreSQL", "PostgreSQL"), ("Prisma", "Prisma"), ("Docker", "Docker"),
+         ("GitHub Actions", "GithubActions"), ("Azure", "Azure"), ("Prometheus", "Prometheus"), ("Grafana", "Grafana")]
 
 # ── fonts: subset, embed, measure ──────────────────────────────────────────
 FONTS = {"SG": SRC / "fonts" / "space-grotesk-latin.woff2", "IN": SRC / "fonts" / "inter-latin.woff2"}
@@ -106,6 +108,7 @@ def all_text():
         parts += list(e.values())
     for label, items in STACK:
         parts += [label, *items]
+    parts += ["BUILD WITH"] + [label for label, _ in ICONS]
     parts.append("GATEWAY identity · policy · approval illustration · simulated traffic 0123456789")
     return "".join(parts)
 
@@ -354,10 +357,33 @@ def championship_card(c):
     return svg(W, H, "\n".join(b), c, "Dubai AI Agents Championship: AraSure, FairClaim and IndependenceOS")
 
 
-def stack_card(c):
+def icon(stem, theme, x, y, size):
+    """Inline one skill-icons logo as a nested <svg>, with its ids prefixed so they cannot collide."""
+    variant = SRC / "icons" / f"{stem}-{'Dark' if theme == 'dark' else 'Light'}.svg"
+    src = (variant if variant.exists() else SRC / "icons" / f"{stem}.svg").read_text(encoding="utf-8")
+    inner = src[src.index(">", src.index("<svg")) + 1: src.rindex("</svg>")]
+    for old in set(re.findall(r'id="([^"]+)"', inner)):
+        new = f"{stem}-{theme}-{old}"
+        inner = inner.replace(f'id="{old}"', f'id="{new}"').replace(f"url(#{old})", f"url(#{new})").replace(f'href="#{old}"', f'href="#{new}"')
+    return f'<svg x="{x:.1f}" y="{y}" width="{size}" height="{size}" viewBox="0 0 256 256">{inner}</svg>'
+
+
+def stack_card(c, theme):
     W = 1760
     x0, cx, maxx, ch, gapx, gapy, fs = 64, 400, W - 64, 60, 14, 14, 27
     rows, y = [], 64
+    # logo row for the build tools
+    rows.append(T(x0, y + 26, "BUILD WITH", "SG", 23, 600, c["accent_text"], spacing=3.5))
+    y += 60
+    cell, size = (W - 2 * x0) / len(ICONS), 92
+    for i, (label, stem) in enumerate(ICONS):
+        mid = x0 + cell * i + cell / 2
+        rows.append(icon(stem, theme, mid - size / 2, y, size))
+        lab = wrap(label, "IN", 19, 500, cell - 12)
+        rows.append("".join(T(mid, y + size + 34 + k * 24, s, "IN", 19, 500, c["muted"], anchor="middle") for k, s in enumerate(lab)))
+    y += size + 34 + 24 + 36
+    rows.append(f'<rect x="{x0}" y="{y}" width="{W - 2 * x0}" height="2" fill="{c["line"]}"/>')
+    y += 40
     for label, items in STACK:
         rows.append(T(x0, y + 39, label, "SG", 23, 600, c["accent_text"], spacing=3.5))
         x = cx
@@ -371,13 +397,14 @@ def stack_card(c):
         y += ch + 34
     H = y + 30
     body = card_frame(W, H, c) + "\n" + "\n".join(rows)
-    return svg(W, H, body, c, "Stack: " + "; ".join(f"{l.title()}: {', '.join(i)}" for l, i in STACK))
+    return svg(W, H, body, c, "Stack. Build with: " + ", ".join(l for l, _ in ICONS) + ". "
+               + "; ".join(f"{l.title()}: {', '.join(i)}" for l, i in STACK))
 
 
 def main():
     OUT.mkdir(exist_ok=True)
     for theme, c in THEMES.items():
-        files = {"hero": hero(c), "aravex": aravex_card(c), "championship": championship_card(c), "stack": stack_card(c)}
+        files = {"hero": hero(c), "aravex": aravex_card(c), "championship": championship_card(c), "stack": stack_card(c, theme)}
         for d in HALVES:
             files[d["name"]] = half_card(c, d)
         for name, content in files.items():

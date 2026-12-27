@@ -83,7 +83,7 @@ I build AI systems that are useful and hard to misuse: agents and RAG pipelines,
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg">
-  <img alt="Stack. Agents and LLMs: LangGraph, LangChain, Claude API, Ollama, MCP, RAGAs, FAISS, BM25, cross-encoder reranking, LLM-as-judge, Azure OpenAI. AI security: prompt injection testing, AI red teaming, OWASP LLM Top 10, zero-trust gateways, OPA/Rego, MCP security. Governance: EU AI Act, NIST AI RMF, ISO/IEC 42001, NIST SP 800-53, SOC 2 mapping. Build: Python, TypeScript, FastAPI, Next.js, NestJS, PostgreSQL, Prisma, Docker, GitHub Actions, Prometheus, Grafana. ML and RL: Transformers, DistilBERT, SHAP, PPO, Stable Baselines3, PettingZoo, contextual bandits." src="assets/stack-dark.svg" width="100%">
+  <img alt="Stack. Build with: Python, TypeScript, FastAPI, Next.js, NestJS, PostgreSQL, Prisma, Docker, GitHub Actions, Azure, Prometheus, Grafana. Agents and LLMs: LangGraph, LangChain, Claude API, Ollama, MCP, RAGAs, FAISS, BM25, cross-encoder reranking, LLM-as-judge, Azure OpenAI. AI security: prompt injection testing, AI red teaming, OWASP LLM Top 10, zero-trust gateways, OPA/Rego, MCP security. Governance: EU AI Act, NIST AI RMF, ISO/IEC 42001, NIST SP 800-53, SOC 2 mapping. ML and RL: Transformers, DistilBERT, SHAP, PPO, Stable Baselines3, PettingZoo, contextual bandits." src="assets/stack-dark.svg" width="100%">
 </picture>
 
 <p align="center"><sub>Open to AI Engineer, GenAI Engineer and AI Security roles · on-site in the UAE, hybrid or remote</sub></p>
