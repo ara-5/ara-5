@@ -31,7 +31,7 @@ I build AI systems that are useful and hard to misuse: agents and RAG pipelines,
 <a href="https://ara-5.github.io/Portfolio/case-studies/ai-security-gateway.html"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/gateway-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/gateway-light.svg">
-    <img alt="AI Security Gateway: middleware that catches prompt injection, jailbreaks, PII and malicious tool calls. 96.9% recall on held-out attacks with 0% false positives." src="assets/gateway-dark.svg" width="49%">
+    <img alt="AI Security Gateway: middleware that catches prompt injection, jailbreaks, PII and malicious tool calls. It catches 107 of 108 attacks in its own test sets and 15 of 263 on public prompts it was not written for." src="assets/gateway-dark.svg" width="49%">
 </picture></a>
 <a href="https://ara-5.github.io/Portfolio/case-studies/ai-grc-toolkit.html"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/grc-dark.svg">

@@ -55,7 +55,7 @@ HALVES = [
     dict(name="gateway", kicker="LLM SECURITY · LIVE DEMO", title="AI Security Gateway",
          desc="Middleware between users and LLMs: catches prompt injection, jailbreaks, PII and malicious "
               "tool calls, then allows, sanitizes or blocks, with a full audit log.",
-         big="96.9%", label="recall on held-out attacks, 0% false positives",
+         big="107/108", label="attacks caught in its own test sets; 15 of 263 on public prompts it was not written for",
          shot="ai-security-gateway.webp", bar="evaluation · headline numbers"),
     dict(name="grc", kicker="AI GOVERNANCE, RISK & COMPLIANCE", title="AI GRC Toolkit",
          desc="Describe a company and its AI systems; get EU, US, UK, India and UAE rule checks, risk "
